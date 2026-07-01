@@ -1,0 +1,9 @@
+SELECT * FROM nome_da_tabela;
+// comando para pegar todos os dados da tabela
+
+//comando para criar tabela
+CREAT TABLE nome_da_tabela();
+
+//
+INSERT INTO nome_da_tabela (atributos_da_tabela) VALUES (valores_da_tabela);
+OBS: Só pode ser passado valores de string em aspas simples ('')
