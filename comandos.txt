@@ -23,3 +23,35 @@ CREATE TABLE detalhes_usuarios (
      REFERENCES usuarios(id)
       ON DELETE CASCADE
 );
+
+INSERT INTO usuarios (nome, email) 
+VALUES 
+('Paulo Antunes', 'paulo.antunes@email.com'),
+('Ana Souza', 'ana.souza@email.com');
+
+-- 2. Inserindo detalhes vinculados exatamente aos IDs correspondentes da tabela usuarios
+INSERT INTO detalhes_usuarios (usuario_id, cpf, endereco) 
+VALUES 
+(1, '12345678901', 'Rua das Flores, 123'),
+(2, '98765432100', 'Av. Central, 456');
+
+-- 2. UPDATE DE DADOS
+
+UPDATE usuarios 
+SET email = 'paulo.antunes.novo@email.com' 
+WHERE id = 1;
+
+-- Modifica o endereço nos detalhes do usuário número 2
+UPDATE detalhes_usuarios 
+SET endereco = 'Av. Central, 999 - Apartamento 102' 
+WHERE usuario_id = 2;
+
+
+-- 2. UPDATE DE ESTRUTURA (DDL - ALTER TABLE)
+-- Caso precise adicionar uma nova coluna de "telefone" na tabela de detalhes posteriormente
+ALTER TABLE detalhes_usuarios 
+ADD COLUMN telefone VARCHAR(15);
+
+-- Caso precise alterar o tipo de dado ou tamanho de uma coluna existente
+ALTER TABLE usuarios 
+ALTER COLUMN nome TYPE VARCHAR(150);
