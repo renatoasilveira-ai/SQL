@@ -7,3 +7,19 @@ CREAT TABLE nome_da_tabela();
 //
 INSERT INTO nome_da_tabela (atributos_da_tabela) VALUES (valores_da_tabela);
 OBS: Só pode ser passado valores de string em aspas simples ('')
+
+CREATE TABLE usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL
+);
+
+
+CREATE TABLE detalhes_usuarios (
+    usuario_id INT PRIMARY KEY, -- É a Chave Primária e garante o 1:1 (única e obrigatória)
+    cpf VARCHAR(11) UNIQUE NOT NULL,
+    endereco TEXT,
+    CONSTRAINT fk_usuario FOREIGN KEY (usuario_id)
+     REFERENCES usuarios(id)
+      ON DELETE CASCADE
+);
