@@ -1,0 +1,20 @@
+create table produtos (
+ id serial primary key,
+ itens varchar (100) not null,
+ qtd_em_estoque int not null,
+ custo_unitario DECIMAL(10,2) not null
+)
+
+create table produtos (
+ id serial primary key,
+ itens varchar (100) not null,
+ qtd_em_estoque int not null,
+ custo_unitario DECIMAL(10,2) not null
+)
+
+create table produtos (
+ id serial primary key,
+ itens varchar (100) not null,
+ qtd_em_estoque int not null,
+ custo_unitario DECIMAL(10,2) not null
+)
